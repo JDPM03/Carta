@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Una carta</title>
+<meta name="claude:search" content="Una carta de cumpleaños interactiva en español. Se abre un sobre con sello de lacre y se responden tres preguntas personales en una línea de tiempo para descubrir un mensaje.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Great+Vibes&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#050505;--bg2:#1c180f;--paper:#0e0d0b;--ink:#f6ecd2;--soft:#b9ad8e;--gold:#d4af37;--line:#5a4a1e;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+html{height:100%}
+body{margin:0;min-height:100%;display:flex;align-items:center;justify-content:center;overflow-x:hidden;color:var(--ink);background:radial-gradient(circle at 50% 30%,var(--bg2),var(--bg) 75%) var(--bg);font:16px/1.55 Jost,system-ui,sans-serif}
+main{width:100%;max-width:28rem;padding:1.5rem 1rem;text-align:center}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.15;margin:0 0 .5rem}
+h1{font-size:2.3rem}h2{font-size:1.75rem}
+p{margin:0 0 .8rem;color:var(--soft)}
+.script{font:2.6rem/1.3 "Great Vibes",cursive;color:var(--gold)}
+.sobre{position:relative;aspect-ratio:10/7;margin:5rem 0 2rem;perspective:1000px;filter:drop-shadow(0 22px 24px #0006)}
+.sobre>*{position:absolute}
+.atras{inset:0;background:#000;border:1px solid #d4af37;border-radius:8px}
+.hoja{inset:6% 5%;background:#fbf3da;border:2px solid #d4af37;outline:4px solid #fbf3da;color:#6f5512;font:2.6rem "Great Vibes",cursive;display:flex;align-items:center;justify-content:center;z-index:1}
+.frente{z-index:2;inset:0;background:linear-gradient(#1d1b16,#0b0a08);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:8px}
+.frente:after{content:"";position:absolute;inset:0;background:linear-gradient(35deg,transparent 49.7%,#d4af37 50%,transparent 50.3%) left bottom/50% 55% no-repeat,linear-gradient(-35deg,transparent 49.7%,#d4af37 50%,transparent 50.3%) right bottom/50% 55% no-repeat}
+.solapa{inset:0 0 40%;background:linear-gradient(#d4af37,#d4af37) top/100% 3px no-repeat,linear-gradient(#2b271d,#15130e);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s,z-index 0s .35s;z-index:3}
+#abrir{left:50%;top:60%;transform:translate(-50%,-50%);z-index:4;width:5.8rem;height:5.8rem;border-radius:50%;border:0;cursor:pointer;color:#1a1405;font:600 1.3rem "Cormorant Garamond",serif;background:radial-gradient(circle at 35% 30%,#f7e29a,#b8912b 70%);box-shadow:0 0 0 5px #a98424,inset 0 0 0 3px #7a5c1466,0 6px 14px #0008;transition:opacity .4s,transform .4s}
+.abierto .solapa{transform:rotateX(180deg);z-index:0}
+.abierto .hoja{animation:carta 2s ease-in-out .6s forwards}
+@keyframes carta{50%{transform:translateY(-105%);z-index:1}51%{z-index:5}100%{transform:translateY(-6%) scale(1.14);z-index:5}}
+.abierto #abrir{opacity:0;transform:translate(-50%,-50%) scale(1.4);pointer-events:none}
+.papel{display:none;background:var(--paper);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-9px;border-radius:6px;padding:2rem 1.5rem;box-shadow:0 24px 50px #0004;animation:sube .7s ease}
+@keyframes sube{from{opacity:0;transform:translateY(1.5rem)}}
+ol{list-style:none;display:flex;padding:0;margin:0 0 1.8rem}
+li{flex:1;position:relative;font-size:.8rem;color:var(--soft)}
+li b{display:flex;width:2.1rem;height:2.1rem;margin:0 auto .3rem;border-radius:50%;border:1px solid var(--line);background:var(--paper);align-items:center;justify-content:center;position:relative;z-index:1}
+li+li:before{content:"";position:absolute;top:1.05rem;right:50%;width:100%;height:1px;background:var(--line)}
+li.on{color:var(--ink)}li.on b{border:2px solid var(--gold)}
+li.ok b{background:var(--gold);border-color:var(--gold);color:var(--paper)}li.ok+li:before{background:var(--gold)}
+.paso{animation:sube .5s ease}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem .3rem}
+.c{background:none;border:0;padding:0;color:var(--soft);font:.7rem/1.2 Jost,sans-serif;cursor:pointer}
+.c i{display:block;width:2.7rem;height:2.7rem;margin:0 auto .3rem;border-radius:50%;border:1px solid #8886;box-shadow:inset 0 -5px 9px #0003}
+.c[aria-pressed="true"]{color:var(--ink);font-weight:500}
+.c[aria-pressed="true"] i{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--gold)}
+input{width:100%;min-height:3.4rem;margin-top:.8rem;padding:.8rem;text-align:center;background:transparent;color:var(--ink);border:0;border-bottom:2px solid var(--gold);font:1.2rem Jost,sans-serif}
+.go{width:100%;margin-top:1.6rem;padding:.95rem;border:0;border-radius:40px;background:var(--gold);color:#0b0a08;font:500 1.05rem Jost,sans-serif;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.j{display:flex;align-items:center;gap:.8rem;margin-top:.6rem;padding:.8rem 1rem;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.j input{width:1.3rem;height:1.3rem;min-height:0;margin:0;accent-color:var(--gold)}
+#err{min-height:1.5em;margin:.8rem 0 0;color:var(--ink)}
+#msg{white-space:pre-line;font:500 italic 1.35rem/1.6 "Cormorant Garamond",serif;color:var(--ink)}
+.k{position:fixed;top:-2vh;width:8px;height:14px;pointer-events:none;animation:cae linear forwards}
+@keyframes cae{to{transform:translateY(108vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.abierto .hoja{z-index:5}*{animation:none!important;transition:none!important}.k{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="intro">
+<div class="sobre" id="sobre">
+<div class="atras"></div><div class="hoja">Para ti</div><div class="frente"></div><div class="solapa"></div>
+<button type="button" id="abrir">Abrir</button>
+</div>
+</section>
+
+<section class="papel" id="previa">
+<p class="script">Solo para ti</p>
+<h2>Antes de continuar</h2>
+<p>Lo que hay aquí solamente puedes verlo tú, si sabes estas cuatro cosas de mí: mis tres colores favoritos, mi jugo favorito, mi fecha de nacimiento y mi nombre completo.</p>
+<button type="button" class="go" id="comenzar">Comenzar</button>
+</section>
+
+<section class="papel" id="lock">
+<ol><li><b>1</b>Colores</li><li><b>2</b>Jugo</li><li><b>3</b>Fecha</li><li><b>4</b>Nombre</li></ol>
+<form id="f" novalidate>
+<div class="paso">
+<h2>Mis tres colores favoritos</h2>
+<p>Solamente tú lo sabes: eres la única persona. Elige tres colores, sin equivocarte.</p>
+<div class="grid" id="grid"></div>
+</div>
+<div class="paso" hidden>
+<h2>Mi jugo favorito</h2>
+<p>Marca la opción correcta.</p>
+<label class="j"><input type="radio" name="jugo" value="Mora">Mora</label>
+<label class="j"><input type="radio" name="jugo" value="Maracuyá">Maracuyá</label>
+<label class="j"><input type="radio" name="jugo" value="Milo">Milo</label>
+<label class="j"><input type="radio" name="jugo" value="Limonada">Limonada</label>
+</div>
+<div class="paso" hidden>
+<h2>Mi fecha de nacimiento</h2>
+<p>Muy bien. Ahora, ¿qué día nací?</p>
+<input type="date" id="fecha" aria-label="Mi fecha de nacimiento">
+</div>
+<div class="paso" hidden>
+<h2>Mi nombre completo</h2>
+<p>Último paso. Escríbelo completo, con los dos apellidos.</p>
+<input id="nombre" autocomplete="off" aria-label="Mi nombre completo">
+</div>
+<p id="err" role="alert"></p>
+<button class="go" id="go">Continuar</button>
+</form>
+</section>
+
+<section class="papel" id="final">
+<p class="script">Feliz cumpleaños</p>
+<h1>Sabía que eras tú</h1>
+<p id="msg"></p>
+</section>
+</main>
+<script>
+const MENSAJE="Feliz cumple, pequeña. Hoy te deseo lo mejor de lo mejor, aunque siempre lo hago, no solo hoy. Créeme que me tocó hacer la carta así por cuestiones de seguridad. Jajaja, ya sabes.\n\nSé que posiblemente, cuando veas esta carta, llores de felicidad o de otra cosa, pero la hice así porque quería ser diferente.\n\nEscribí este mensaje exactamente el 15 de diciembre de 2026 a las 11:20. Te dije que iba a dormir, pero era mentira: solo quería tener tiempo para pensar bien lo que te iba a decir. Jajaja.\n\nMe gustaría estar presente en tu día, pero mi trabajo me lo está impidiendo. Tal vez esté y tal vez no, pero se puede estar presente desde cualquier lugar del mundo.\n\nGracias por los momentos. Que tu día sea perfecto y que sean muchos años más de vida.\n\nSé que me voy a salir del contexto con lo que voy a decir. Me estoy riendo al escribirlo y me emociona mucho, porque sé que lo leerás con la misma emoción que yo. Jaja.\n\nTe estoy QUERIENDO DEMASIADO, ME GUSTAS DEMASIADO, y tú ya sabes tanto que no hay necesidad de mencionar esas cosas por aquí.\n\nTal vez este no sea el mejor regalo, pero va con mucho cariño.\n\nTe mando un beso, o si me tienes cerca, ven y dámelo.\n\nFeliz cumple ❤️";
+const colores=[["Azul","#1e5fd0"],["Azul marino","#14274e"],["Rojo","#c8142b"],["Vinotinto","#6e1423"],["Verde militar","#4b5320"],["Verde oscuro","#14452f"],["Blanco","#fff"],["Gris","#8c8c8c"],["Negro","#000"],["Plateado","#c0c5ca"],["Café","#5c3a21"],["Beige","#d8c3a0"],["Naranja","#d9661f"],["Dorado","#b8962e"],["Petróleo","#0f5e6e"]];
+const $=id=>document.getElementById(id),sel=new Set();
+const pasos=document.querySelectorAll(".paso"),hitos=document.querySelectorAll("li");
+let n=0;
+const limpio=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/\s+/g," ");
+colores.forEach(([nom,h])=>{
+ const b=document.createElement("button");
+ b.type="button";b.className="c";b.setAttribute("aria-pressed","false");
+ b.innerHTML=`<i style="background:${h}"></i>${nom}`;
+ b.onclick=()=>{
+  $("err").textContent="";
+  if(sel.has(nom))sel.delete(nom);
+  else if(sel.size<3)sel.add(nom);
+  else $("err").textContent="Solo son tres. Quita uno para elegir otro.";
+  b.setAttribute("aria-pressed",sel.has(nom));
+ };
+ $("grid").appendChild(b);
+});
+const JUGO="Mora";
+const pruebas=[
+ ()=>sel.size===3&&["Rojo","Blanco","Negro"].every(c=>sel.has(c)),
+ ()=>{const m=[...document.querySelectorAll(".j input:checked")].map(i=>i.value);return JUGO?m.length===1&&m[0]===JUGO:m.length>0},
+ ()=>$("fecha").value==="2003-03-30",
+ ()=>limpio($("nombre").value)==="jorge daniel puerta mulett"];
+const fallos=["Esos no son. Elige tres y piénsalo bien.","Ese no es mi jugo favorito.","Esa no es la fecha. Inténtalo otra vez.","Casi. Revisa que esté completo y bien escrito."];
+hitos[0].className="on";
+function fiesta(){
+ for(let i=0;i<70;i++){
+  const k=document.createElement("span");k.className="k";
+  k.style.cssText=`left:${Math.random()*100}vw;background:${["#d4af37","#f7e29a","#a98424","#fff3c4"][i%4]};animation-duration:${2.5+Math.random()*3}s;animation-delay:${Math.random()}s`;
+  document.body.appendChild(k);setTimeout(()=>k.remove(),7000);
+ }
+}
+$("f").onsubmit=e=>{
+ e.preventDefault();
+ if(!pruebas[n]()){$("err").textContent=fallos[n];return}
+ $("err").textContent="";hitos[n].className="ok";pasos[n].hidden=true;n++;
+ if(n<4){hitos[n].className="on";pasos[n].hidden=false;if(n===3)$("go").textContent="Abrir mi sorpresa";return}
+ $("lock").style.display="none";$("msg").textContent=MENSAJE;$("final").style.display="block";scrollTo(0,0);fiesta();
+};
+$("comenzar").onclick=()=>{$("previa").style.display="none";$("lock").style.display="block"};
+$("abrir").onclick=()=>{
+ $("abrir").disabled=true;$("sobre").classList.add("abierto");
+ setTimeout(()=>{$("intro").style.display="none";$("previa").style.display="block"},3600);
+};
+</script>
+</body>
+</html>
